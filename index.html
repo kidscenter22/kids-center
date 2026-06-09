@@ -6,7 +6,8 @@
     <title>kids center</title>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script>
         const SUPABASE_URL = "https://ganrcnmwqfxynghkmfqc.supabase.co";
         const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdhbnJjbm13cWZ4eW5naGttZnFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk1MzcwMzQsImV4cCI6MjA5NTExMzAzNH0.IDb6E5yCe3aDnieqUbtir11IT541Rz-EPfAcUaBdl40 ";
@@ -293,7 +294,29 @@
             align-items: center;
             justify-content: center;
         }
+.leaderboard-tabs{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:30px;
+}
 
+.leaderboard-tabs button{
+    padding:12px 20px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    font-weight:700;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.leaderboard-tabs button:hover{
+    background:#2a5298;
+    color:white;
+}
         .question { margin-bottom: 15px; }
         .question p { margin-bottom: 6px; font-weight: 600; color: #666; font-size: 13px;}
         .question input {
@@ -522,6 +545,34 @@
             margin-top: 15px;
             transition: 0.3s;
         }
+        .google-btn{
+    width:100%;
+    height:55px;
+    border:none;
+    border-radius:14px;
+    background:white;
+    color:#333;
+    font-size:17px;
+    font-weight:700;
+    cursor:pointer;
+    margin-top:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    border:2px solid #e5e7eb;
+    transition:0.3s;
+}
+
+.google-btn:hover{
+    background:#f9fafb;
+    transform:translateY(-2px);
+}
+
+.google-btn i{
+    color:#ea4335;
+    font-size:22px;
+}
         .profile-btn:hover { background: #000; }
 
         /* ================= QUIZ UI ================= */
@@ -702,29 +753,53 @@
            
             <button class="btn-login" onclick="login()">Login</button>
             <button class="btn-signup" onclick="signup()">Create Account</button>
-      <button class="btn-google" onclick="googleLogin()">
-    🔵 Continue with Google
+  <button class="google-btn" onclick="googleLogin()">
+    <i class="fa-brands fa-google"></i>
+    Continue with Google
 </button>
         </div>
     </div>
 
     <div class="page" id="mainPage">
         <nav class="navbar">
-            <div class="logo">kidc center</div>
+            <div class="logo">Kids center </div>
             <div class="desktop-menu">
                 <button onclick="openProfile()">Profile</button>
                 <button onclick="showPage('mainPage')">Competition</button>
-                <button onclick="showPage('sorobanPage')">Soroban Academy</button>
+                <!-- <button onclick="showPage('sorobanPage')">Soroban Academy</button> -->
                 <button onclick="showPage('guidePage')">Score Guide</button>
                 <button onclick="openLeaderboard()">Leaderboard</button>
 
-                <div style="display:flex;align-items:center;gap:12px;">
-                    <div class="coins-box">🪙 Coins: <span id="coinsCount">0</span></div>
-                    <div class="badge-rank-nav">
-                        <span id="rankIcon" class="rank-Bronze">🏆</span>
-                        <span id="rankName">Bronze</span>
-                    </div>
-                </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+
+<div id="profileAvatar">     src=""
+     style="
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        background:#2a5298;
+        color:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:bold;
+        font-size:18px;
+        overflow:hidden;
+        border:2px solid white;
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        object-fit:cover;
+     ">
+     </div>
+
+    <div class="coins-box">
+        🪙 Coins: <span id="coinsCount">0</span>
+    </div>
+
+    <div class="badge-rank-nav">
+        <span id="rankIcon" class="rank-Bronze">🏆</span>
+        <span id="rankName">Bronze</span>
+    </div>
+</div>
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
 
@@ -736,10 +811,28 @@
 
             <div class="mobile-menu" id="mobileMenu">
                 <button onclick="showPage('mainPage')">Competition</button>
-                <button onclick="showPage('sorobanPage')">Soroban Academy</button>
+                <!-- <button onclick="showPage('sorobanPage')">Soroban Academy</button> -->
                 <button onclick="showPage('guidePage')">Score Guide</button>
                 <button onclick="openLeaderboard()">Leaderboard</button>
                 <button onclick="openProfile()">Profile</button>
+<img id="mobileProfileAvatar"
+     src=""
+     style="
+        width:45px;
+        height:45px;
+        border-radius:50%;
+        background:#2a5298;
+        color:white;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        font-weight:bold;
+        font-size:18px;
+        overflow:hidden;
+        border:2px solid white;
+        box-shadow:0 4px 12px rgba(0,0,0,0.15);
+        object-fit:cover;
+     ">
                 <button class="logout-btn" onclick="logout()">Logout</button>
             </div>
         </nav>
@@ -761,6 +854,7 @@
                         <p>How Many Rows?</p>
                         <input type="number" id="addRows" value="3">
                     </div>
+              
                 </div>
 
                 <div class="card">
@@ -814,7 +908,64 @@
                         <input type="number" id="decRows" value="3">
                     </div>
                 </div>
+           <div class="card">
+
+    <h2>Decimal × ÷</h2>
+
+    <div class="question">
+        <p>How Many Questions?</p>
+        <input type="number"
+               id="mixDecQuestions"
+               value="0">
+    </div>
+
+    <div class="question">
+        <p>Operation Type</p>
+
+        <select id="mixDecType"
+                style="
+                    width:100%;
+                    height:45px;
+                    border-radius:10px;
+                    border:2px solid #e1e8ed;
+                    padding:0 10px;
+                ">
+
+            <option value="mul">
+                Multiplication
+            </option>
+
+            <option value="div">
+                Division
+            </option>
+
+        </select>
+    </div>
+
+    <div class="question">
+        <p>First Number Digits</p>
+        <input type="number"
+               id="mixDecDigit1"
+               value="2">
+    </div>
+
+    <div class="question">
+        <p>Second Number Digits</p>
+        <input type="number"
+               id="mixDecDigit2"
+               value="2">
+    </div>
+
+    <div class="question">
+        <p>Decimal Places</p>
+        <input type="number"
+               id="mixDecPlaces"
+               value="1">
+    </div>
+
+</div>
             </div>
+            
 
             <div class="start-box">
                 <input type="number" id="quizTime" style="width:140px;height:55px;border-radius:14px;border:2px solid #cbd5e1;padding:0 15px;font-size:18px;text-align:center;" value="2">
@@ -878,83 +1029,174 @@
         </div>
     </div>
 
-    <div class="page" id="guidePage">
-        <div class="container" style="max-width:900px;">
-            <h1 class="title">📊 Score System Guide</h1>
-            <div class="guide-box">
-                <h3>How Coins are Calculated?</h3>
-                <p>Our intelligent system evaluates the exact mathematical weight and complexity of every single question generated. Harder question types and deeper parameters grant higher scores instantly!</p>
-                
-                <table class="guide-table">
-                    <thead>
-                        <tr>
-                            <th>Operation Type</th>
-                            <th>Dynamic Calculation Formula</th>
-                            <th>Complexity Weight</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>Addition & Subtraction</strong></td>
-                            <td><code>(Digits × 2) + (Rows × 2)</code></td>
-                            <td><span style="color:#e63946; font-weight:bold;">Balanced</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Decimal Add & Sub</strong></td>
-                            <td><code>(Digits × 4) + (Rows × 2) + (Decimal Places × 5)</code></td>
-                            <td><span style="color:#ffb300; font-weight:bold;">High Reward</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Multiplication</strong></td>
-                            <td><code>(Digit 1 + Digit 2) × 4</code></td>
-                            <td><span style="color:#10b981; font-weight:bold;">Standard multiplier</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Advanced Division</strong></td>
-                            <td><code>(Dividend Digits + Divisor Digits) × 7</code></td>
-                            <td><span style="color:#9400d3; font-weight:bold;">Maximum Reward 🔥</span></td>
-                        </tr>
-                        <tr>
-                            <td><strong>Soroban Academy</strong></td>
-                            <td>Pure Training - 0 Coins Awarded</td>
-                            <td><span style="color:#666; font-weight:bold;">Educational Only</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+ <div class="page" id="guidePage">
+    <div class="container" style="max-width:1100px;">
 
-                <h3>📝 Practical Live Examples:</h3>
+        <h1 class="title">🏆 Coins & Rank Guide</h1>
 
-                <div class="example-section">
-                    <h4>1. Addition & Subtraction Example</h4>
-                    <p>If you set: Digits = <code>2</code>, Rows = <code>3</code></p>
-                    <p><strong>Calculation:</strong> (2 × 2) + (3 × 2) = 4 + 6</p>
-                    <p><strong>Points Awarded per Question:</strong> <span style="color:#e63946; font-weight:bold;">10 Coins</span></p>
-                </div>
+        <div class="guide-box">
 
-                <div class="example-section">
-                    <h4>2. Decimal Add & Sub Example</h4>
-                    <p>If you set: Total Digits = <code>3</code>, Decimal Places = <code>1</code>, Rows = <code>3</code></p>
-                    <p><strong>Calculation:</strong> (3 × 4) + (3 × 2) + (1 × 5) = 12 + 6 + 5</p>
-                    <p><strong>Points Awarded per Question:</strong> <span style="color:#ffb300; font-weight:bold;">23 Coins</span></p>
-                </div>
+            <h3>🎯 How Coins Work?</h3>
 
-                <div class="example-section">
-                    <h4>3. Multiplication Example</h4>
-                    <p>If you set: First Number = <code>2</code> digits, Second Number = <code>1</code> digit (e.g. 24 × 3)</p>
-                    <p><strong>Calculation:</strong> (2 + 1) × 4 = 3 × 4</p>
-                    <p><strong>Points Awarded per Question:</strong> <span style="color:#10b981; font-weight:bold;">12 Coins</span></p>
-                </div>
+            <p>
+                Every question gives different coins حسب الصعوبة.
+                كل ما السؤال يكون أصعب كل ما الكوينز تزيد 🔥
+            </p>
 
-                <div class="example-section">
-                    <h4>4. Division Example</h4>
-                    <p>If you set: First Number = <code>3</code> digits, Second Number = <code>1</code> digit (e.g. 125 ÷ 5)</p>
-                    <p><strong>Calculation:</strong> (3 + 1) × 7 = 4 × 7</p>
-                    <p><strong>Points Awarded per Question:</strong> <span style="color:#9400d3; font-weight:bold;">28 Coins 🔥</span></p>
-                </div>
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>Example Question</th>
+                        <th>Difficulty</th>
+                        <th>Coins</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>12 + 34 + 11</td>
+                        <td>Easy</td>
+                        <td>🪙 8</td>
+                    </tr>
+
+                    <tr>
+                        <td>55 - 23 + 81</td>
+                        <td>Easy</td>
+                        <td>🪙 10</td>
+                    </tr>
+
+                    <tr>
+                        <td>345 + 678 - 111 + 222</td>
+                        <td>Medium</td>
+                        <td>🪙 22</td>
+                    </tr>
+
+                    <tr>
+                        <td>23 × 4</td>
+                        <td>Medium</td>
+                        <td>🪙 18</td>
+                    </tr>
+
+                    <tr>
+                        <td>56 × 78</td>
+                        <td>Hard</td>
+                        <td>🪙 40</td>
+                    </tr>
+
+                    <tr>
+                        <td>432 ÷ 6</td>
+                        <td>Hard</td>
+                        <td>🪙 45</td>
+                    </tr>
+
+                    <tr>
+                        <td>9584 ÷ 24</td>
+                        <td>Very Hard</td>
+                        <td>🪙 95</td>
+                    </tr>
+
+                    <tr>
+                        <td>2.3 × 7.4</td>
+                        <td>Decimal</td>
+                        <td>🪙 55</td>
+                    </tr>
+
+                    <tr>
+                        <td>12.55 + 8.23 - 4.11</td>
+                        <td>Decimal Hard</td>
+                        <td>🪙 70</td>
+                    </tr>
+
+                    <tr>
+                        <td>15.2 ÷ 0.4</td>
+                        <td>Extreme</td>
+                        <td>🪙 120</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <h3>🏅 Rank System</h3>
+
+            <p>
+                كل ما تجمع Coins أكتر هتفتح Rank أعلى 🔥
+            </p>
+
+            <table class="guide-table">
+                <thead>
+                    <tr>
+                        <th>Rank</th>
+                        <th>Required Coins</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>🥉 Bronze</td>
+                        <td>0 → 4,999</td>
+                    </tr>
+
+                    <tr>
+                        <td>🥈 Silver</td>
+                        <td>5,000 → 14,999</td>
+                    </tr>
+
+                    <tr>
+                        <td>🥇 Gold</td>
+                        <td>15,000 → 39,999</td>
+                    </tr>
+
+                    <tr>
+                        <td>💎 Diamond</td>
+                        <td>40,000 → 99,999</td>
+                    </tr>
+
+                    <tr>
+                        <td>🏆 Master</td>
+                        <td>100,000 → 249,999</td>
+                    </tr>
+
+                    <tr>
+                        <td>👑 Legend</td>
+                        <td>250,000+</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+            <h3>🔥 Tips To Rank Faster</h3>
+
+            <div class="example-section">
+                <h4>✔ Easy Questions</h4>
+                <p>
+                    سهلة لكن بتدي Coins قليلة.
+                </p>
             </div>
-            <button class="inline-back-btn" onclick="showPage('mainPage')">🔙 Back to Home</button>
+
+            <div class="example-section">
+                <h4>✔ Hard Questions</h4>
+                <p>
+                    كل ما تزود Digits و Decimal و Division الكوينز بتزيد جامد.
+                </p>
+            </div>
+
+            <div class="example-section">
+                <h4>✔ Best Coin Strategy</h4>
+                <p>
+                    Multiplication + Division + Decimal هما أعلى أنواع في الكوينز 🔥
+                </p>
+            </div>
+
         </div>
+
+        <button class="inline-back-btn" onclick="showPage('mainPage')">
+            🔙 Back to Home
+        </button>
+
     </div>
+</div>
 
     <div class="page" id="quizPage">
         <div class="quiz-container">
@@ -976,6 +1218,29 @@
     <div class="page" id="leaderboardPage">
         <div class="container" style="max-width:800px; text-align:center;">
             <h1 class="title">🏆 Global Leaderboard</h1>
+           <div class="leaderboard-tabs">
+
+    <button onclick="openLeaderboard('all')">
+        ALL
+    </button>
+
+    <button onclick="openLeaderboard('add')">
+        ADD & SUB
+    </button>
+
+    <button onclick="openLeaderboard('mul')">
+        MULTIPLICATION
+    </button>
+
+    <button onclick="openLeaderboard('div')">
+        DIVISION
+    </button>
+
+    <button onclick="openLeaderboard('dec')">
+        DECIMAL
+    </button>
+
+</div>
             <div class="leaderboard-container" id="leaderboardList"></div>
             <button class="back-btn" onclick="showPage('mainPage')">Back Home</button>
         </div>
@@ -992,6 +1257,15 @@
                 <p id="profileNextRank">Loading info...</p>
                 <div class="profile-info-row"><span>🪙 Total Coins</span><span id="profileCoins">0</span></div>
                 <div class="profile-info-row"><span>📊 Global Position</span><span id="profilePosition">#0</span></div>
+               <div class="profile-info-row">
+    <span>📧 Email</span>
+    <span id="profileEmail">-</span>
+</div>
+
+<div class="profile-info-row">
+    <span>🔑 Password</span>
+    <span id="profilePassword">-</span>
+</div>
                 <button class="profile-btn" onclick="showPage('mainPage')">Back Home</button>
             </div>
         </div>
@@ -1043,14 +1317,14 @@
         let remainingTime = 0;
         let isTrainingMode = false;
 
-        const ranks = [
-            { name: "Bronze", min: 0, max: 299, trophy: "🥉" },
-            { name: "Silver", min: 300, max: 999, trophy: "🥈" },
-            { name: "Gold", min: 1000, max: 2999, trophy: "🥇" },
-            { name: "Diamond", min: 3000, max: 6999, trophy: "💎" },
-            { name: "Master", min: 7000, max: 14999, trophy: "🏆" },
-            { name: "Legend", min: 15000, max: 99999999, trophy: "👑" }
-        ];
+     const ranks = [
+    { name: "Bronze", min: 0, max: 4999, trophy: "🥉" },
+    { name: "Silver", min: 5000, max: 14999, trophy: "🥈" },
+    { name: "Gold", min: 15000, max: 39999, trophy: "🥇" },
+    { name: "Diamond", min: 40000, max: 99999, trophy: "💎" },
+    { name: "Master", min: 100000, max: 249999, trophy: "🏆" },
+    { name: "Legend", min: 250000, max: 999999999, trophy: "👑" }
+];
 
         const menuBtn = document.getElementById("menuBtn");
         const mobileMenu = document.getElementById("mobileMenu");
@@ -1060,8 +1334,10 @@
 
     // محاولة استرجاع جلسة Google أو Supabase
     const { data: { session } } = await supabaseClient.auth.getSession();
-
-    if (session && session.user) {
+updateProfileAvatar(
+    session.user,
+    currentUser?.username || ""
+);   if (session && session.user) {
 
         const authUser = session.user;
 
@@ -1089,6 +1365,7 @@
         }
 
         currentUser = existingUser[0];
+        updateProfileAvatar(session.user, currentUser.username);
         coins = currentUser.coins || 0;
 
         updateCoinsUI();
@@ -1099,29 +1376,29 @@
     }
 
     // تسجيل الدخول العادي القديم
-    const savedUser = localStorage.getItem("savedUser");
+  
 
-    if (savedUser) {
+    // الحساب العادي
+const savedUser =
+    localStorage.getItem("savedUser");
 
-        const user = JSON.parse(savedUser);
+if(savedUser){
 
-        const { data } = await supabaseClient
-            .from("users")
-            .select("*")
-            .eq("id", user.id);
+    currentUser = JSON.parse(savedUser);
 
-        if (data && data.length > 0) {
+    coins = currentUser.coins || 0;
 
-            currentUser = data[0];
+    updateCoinsUI();
 
-            coins = currentUser.coins || 0;
+    updateProfileAvatar(
+        null,
+        currentUser.username || ""
+    );
 
-            updateCoinsUI();
-
-            showPage("mainPage");
-        }
-    }
+    showPage("mainPage");
+}
 };
+
     // تسجيل الدخول العادي
  
         function updateCoinsUI() {
@@ -1152,15 +1429,18 @@
             const { data } = await supabaseClient.from("users").select("*").eq("username", u).eq("password", p);
             if (!data || data.length === 0) return alert("Invalid Username or Password");
             currentUser = data[0]; coins = currentUser.coins || 0;
-            localStorage.setItem("savedUser", JSON.stringify({ id: currentUser.id }));
-            updateCoinsUI(); showPage("mainPage");
+           updateProfileAvatar(null, currentUser.username);
+localStorage.setItem(
+    "savedUser",
+    JSON.stringify(currentUser)
+);            updateCoinsUI(); showPage("mainPage");
         }
 
 async function logout() {
 
-    await supabaseClient.auth.signOut();
-
     localStorage.removeItem("savedUser");
+
+    await supabaseClient.auth.signOut();
 
     currentUser = null;
 
@@ -1223,7 +1503,84 @@ async function logout() {
             if(dividend.toString().includes('0') || dividend.toString().length !== d1) return generateDivisionQuestion(d1, d2);
             return { type: "horizontal", text: `${dividend} ÷ ${divisor}`, answer: targetAns, weight: (d1 + d2) * 7 };
         }
+function generateDecimalMulDivQuestion(
+    type,
+    d1,
+    d2,
+    decimalPlaces
+){
 
+    function makeDecimal(digits){
+
+        let num =
+            getRandomWithDigits(digits);
+
+        return parseFloat(
+            (
+                num /
+                Math.pow(10, decimalPlaces)
+            ).toFixed(decimalPlaces)
+        );
+    }
+
+    let n1 = makeDecimal(d1);
+
+    let n2 = makeDecimal(d2);
+
+    // منع القسمة على صفر
+    if(n2 === 0)
+        n2 = 1;
+
+    // ضرب
+    if(type === "mul"){
+
+        return {
+
+            type:"horizontal",
+
+            text:`${n1} × ${n2}`,
+
+            answer:parseFloat(
+                (n1 * n2).toFixed(decimalPlaces * 2)
+            ),
+
+            weight:
+                (
+                    d1 +
+                    d2 +
+                    decimalPlaces
+                ) * 6,
+
+            isDecimal:true,
+
+            decimals:
+                decimalPlaces * 2
+        };
+    }
+
+    // قسمة
+    return {
+
+        type:"horizontal",
+
+        text:`${n1} ÷ ${n2}`,
+
+        answer:parseFloat(
+            (n1 / n2).toFixed(decimalPlaces)
+        ),
+
+        weight:
+            (
+                d1 +
+                d2 +
+                decimalPlaces
+            ) * 8,
+
+        isDecimal:true,
+
+        decimals:decimalPlaces
+    };
+}
         /* ================= SOROBAN GENERATORS ================= */
         function makeSorobanProblem(mode, maxRows) {
             let tutor = new SorobanTutor();
@@ -1268,6 +1625,57 @@ async function logout() {
             for (let i = 0; i < addQuestions; i++) quizList.push(generateAdditionQuestion(addDigits, addRows));
             for (let i = 0; i < decQuestions; i++) quizList.push(generateDecimalQuestion(decDigits, decPlaces, decRows));
             for (let i = 0; i < (parseInt(document.getElementById("mulQuestions").value) || 0); i++) quizList.push(generateMultiplicationQuestion(parseInt(document.getElementById("mulDigit1").value), parseInt(document.getElementById("mulDigit2").value)));
+           // Decimal Multiplication / Division
+
+const mixDecQuestions =
+    parseInt(
+        document.getElementById(
+            "mixDecQuestions"
+        ).value
+    ) || 0;
+
+const mixDecType =
+    document.getElementById(
+        "mixDecType"
+    ).value;
+
+const mixDecDigit1 =
+    parseInt(
+        document.getElementById(
+            "mixDecDigit1"
+        ).value
+    ) || 2;
+
+const mixDecDigit2 =
+    parseInt(
+        document.getElementById(
+            "mixDecDigit2"
+        ).value
+    ) || 2;
+
+const mixDecPlaces =
+    parseInt(
+        document.getElementById(
+            "mixDecPlaces"
+        ).value
+    ) || 1;
+
+for(let i = 0; i < mixDecQuestions; i++){
+
+    quizList.push(
+
+        generateDecimalMulDivQuestion(
+
+            mixDecType,
+
+            mixDecDigit1,
+
+            mixDecDigit2,
+
+            mixDecPlaces
+        )
+    );
+}
             for (let i = 0; i < (parseInt(document.getElementById("divQuestions").value) || 0); i++) quizList.push(generateDivisionQuestion(parseInt(document.getElementById("divDigit1").value), parseInt(document.getElementById("divDigit2").value)));
 
             if (quizList.length === 0) return alert("Select questions first.");
@@ -1300,11 +1708,11 @@ async function googleLogin() {
     const { error } = await supabaseClient.auth.signInWithOAuth({
         provider: 'google',
         options: {
-            redirectTo: 'http://127.0.0.1:5500'
-        }
+redirectTo: 'https://kidscenter22.github.io/-kids-center1/'        }
     });
 
-    if (error) {
+    if(error){
+        console.log(error);
         alert(error.message);
     }
 }
@@ -1331,8 +1739,19 @@ async function googleLogin() {
             if (input.value.trim() !== "") {
                 const userAns = parseFloat(input.value);
                 let corr = q.isDecimal ? userAns.toFixed(q.decimals) === currentAnswer.toFixed(q.decimals) : userAns === currentAnswer;
-                if (corr) { correctAnswersCount++; if(!isTrainingMode) earnedTotalCoins += q.weight; }
-            }
+if (corr) {
+
+    q.earned = q.weight;
+
+    correctAnswersCount++;
+
+    if(!isTrainingMode)
+        earnedTotalCoins += q.weight;
+
+} else {
+
+    q.earned = 0;
+}        }
             currentQuiz++; showQuestion();
         }
 
@@ -1340,8 +1759,113 @@ async function googleLogin() {
             clearInterval(timerInterval); document.getElementById("timerBox").style.display = "none";
             if(!isTrainingMode) {
                 coins += earnedTotalCoins; updateCoinsUI();
-                if(currentUser) { await supabaseClient.from("users").update({ coins: coins }).eq("id", currentUser.id); }
-            }
+let updateData = {
+    coins: coins
+};
+
+// توزيع النقاط حسب النوع
+
+// quizList.forEach(q => {
+
+    // if(q.weight){
+
+    //     // Decimal
+    //     if(q.isDecimal){
+
+    //         currentUser.dec_coins =
+    //             (currentUser.dec_coins || 0)
+    //             + q.weight;
+
+    //     }
+
+    //     // Multiplication
+    //     else if(q.text?.includes("×")){
+
+    //         currentUser.mul_coins =
+    //             (currentUser.mul_coins || 0)
+    //             + q.weight;
+
+    //     }
+
+    //     // Division
+    //     else if(q.text?.includes("÷")){
+
+    //         currentUser.div_coins =
+    //             (currentUser.div_coins || 0)
+    //             + q.weight;
+
+    //     }
+
+    //     // Add & Sub
+    //     else {
+
+    //         currentUser.add_coins =
+    //             (currentUser.add_coins || 0)
+    //             + q.weight;
+    //     }
+    // }
+  let earnedAdd = 0;
+let earnedMul = 0;
+let earnedDiv = 0;
+let earnedDec = 0;
+
+quizList.forEach(q => {
+
+    const points = q.earned || 0;
+
+    // Decimal
+    if(q.isDecimal){
+
+        earnedDec += points;
+    }
+
+    // Multiplication
+    else if(q.text?.includes("×")){
+
+        earnedMul += points;
+    }
+
+    // Division
+    else if(q.text?.includes("÷")){
+
+        earnedDiv += points;
+    }
+
+    // Add & Sub
+    else {
+
+        earnedAdd += points;
+    }
+});
+
+currentUser.add_coins =
+    (currentUser.add_coins || 0) + earnedAdd;
+
+currentUser.mul_coins =
+    (currentUser.mul_coins || 0) + earnedMul;
+
+currentUser.div_coins =
+    (currentUser.div_coins || 0) + earnedDiv;
+
+currentUser.dec_coins =
+    (currentUser.dec_coins || 0) + earnedDec;
+
+updateData.add_coins =
+    currentUser.add_coins || 0;
+
+updateData.mul_coins =
+    currentUser.mul_coins || 0;
+
+updateData.div_coins =
+    currentUser.div_coins || 0;
+
+updateData.dec_coins =
+    currentUser.dec_coins || 0;
+
+await supabaseClient
+    .from("users")
+    .update(updateData)
+    .eq("id", currentUser.id);            }
             document.getElementById("resultText").innerHTML = `Quiz Completed!<br>🎯 Score: ${correctAnswersCount}/${quizList.length}<br>` + 
             (isTrainingMode ? `<span style='color:#666; font-size:20px;'>Academy Mode: +0 Coins</span>` : `🪙 Earned: +${earnedTotalCoins} Coins`);
             showPage("resultPage");
@@ -1356,12 +1880,154 @@ async function googleLogin() {
                 if(remainingTime<=0) { clearInterval(timerInterval); finishQuiz(); }
             }, 1000);
         }
+function updateProfileAvatar(user, username = "") {
 
+    const avatar =
+        document.getElementById("profileAvatar");
+
+    const mobileAvatar =
+        document.getElementById("mobileProfileAvatar");
+
+    if(!avatar) return;
+
+    let text = "U";
+
+    // اسم الحساب العادي
+    if(typeof username === "string" && username.trim() !== ""){
+
+        text = username
+            .trim()
+            .substring(0,2)
+            .toUpperCase();
+    }
+
+    // اسم جوجل
+    else if(user?.user_metadata?.full_name){
+
+        text = user.user_metadata.full_name
+            .trim()
+            .substring(0,2)
+            .toUpperCase();
+    }
+
+    // إيميل جوجل
+    else if(user?.email){
+
+        text = user.email
+            .substring(0,2)
+            .toUpperCase();
+    }
+
+    // الشكل
+    avatar.src = "";
+
+    avatar.style.background = "#2a5298";
+    avatar.style.display = "flex";
+    avatar.style.alignItems = "center";
+    avatar.style.justifyContent = "center";
+
+    avatar.outerHTML = `
+        <div id="profileAvatar"
+             style="
+                width:45px;
+                height:45px;
+                border-radius:50%;
+                background:#2a5298;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-weight:bold;
+                font-size:18px;
+                overflow:hidden;
+                border:2px solid white;
+                box-shadow:0 4px 12px rgba(0,0,0,0.15);
+             ">
+             ${text}
+        </div>
+    `;
+
+    if(mobileAvatar){
+
+        mobileAvatar.outerHTML = `
+            <div id="mobileProfileAvatar"
+                 style="
+                    width:45px;
+                    height:45px;
+                    border-radius:50%;
+                    background:#2a5298;
+                    color:white;
+                    display:flex;
+                    align-items:center;
+                    justify-content:center;
+                    font-weight:bold;
+                    font-size:18px;
+                    overflow:hidden;
+                 ">
+                 ${text}
+            </div>
+        `;
+    }
+}
+    // أول حرفين من الاسم
+    let text = "U";
+
+ if(typeof username === "string"){
+
+    text = username
+        .trim()
+        .substring(0,2)
+        .toUpperCase();
+} else if(user?.email){
+
+        text = user.email
+            .substring(0,2)
+            .toUpperCase();
+    }
+
+    avatar.innerHTML = text;
+
+    if(mobileAvatar){
+        mobileAvatar.innerHTML = text;
+    }
+
+
+   
         async function openProfile() {
             showPage("profilePage"); const rank = ranks.find(r => coins >= r.min && coins <= r.max) || ranks[0];
             document.getElementById("profileTrophy").innerHTML = rank.trophy;
             document.getElementById("profileRankName").innerHTML = rank.name;
             document.getElementById("profileCoins").innerHTML = coins;
+           // عرض الإيميل والباسورد
+
+const emailEl =
+    document.getElementById("profileEmail");
+
+const passEl =
+    document.getElementById("profilePassword");
+
+// لو داخل بجوجل
+const {
+    data: { session }
+} = await supabaseClient.auth.getSession();
+
+if(session && session.user){
+
+    emailEl.innerHTML =
+        session.user.email || "-";
+
+    passEl.innerHTML =
+        "Google Account";
+
+} else {
+
+    // الحساب العادي
+    emailEl.innerHTML =
+        currentUser.username || "-";
+
+    passEl.innerHTML =
+        currentUser.password || "-";
+}
             let idx = ranks.indexOf(rank);
             if(ranks[idx+1]) {
                 document.getElementById("profileNextRank").innerHTML = `🔥 ${ranks[idx+1].min - coins} to ${ranks[idx+1].name}`;
@@ -1371,24 +2037,103 @@ async function googleLogin() {
             if(data) document.getElementById("profilePosition").innerHTML = `#${data.findIndex(p => p.id === currentUser.id) + 1}`;
         }
 
-        async function openLeaderboard() {
-            showPage("leaderboardPage"); const list = document.getElementById("leaderboardList"); list.innerHTML = "<p>Loading...</p>";
-            const { data } = await supabaseClient.from("users").select("*").order("coins", { ascending: false }).limit(10);
-            let html = "";
-            if(data) data.forEach((p, i) => {
-                let r = ranks.find(rk => p.coins >= rk.min && p.coins <= rk.max) || ranks[0];
-                html += `
-                    <div class="top-player">
-                        <div class="player-identity">
-                            <span class="player-rank">#${i+1}</span>
-                            <span>${r.trophy}</span>
-                            <span class="player-name">${p.username}</span>
+       async function openLeaderboard(type = 'all') {
+
+    showPage("leaderboardPage");
+
+    const list =
+        document.getElementById("leaderboardList");
+
+    list.innerHTML = "<p>Loading...</p>";
+
+    let column = "coins";
+
+    if(type === "add")
+        column = "add_coins";
+
+    if(type === "mul")
+        column = "mul_coins";
+
+    if(type === "div")
+        column = "div_coins";
+
+    if(type === "dec")
+        column = "dec_coins";
+
+    const { data } =
+        await supabaseClient
+            .from("users")
+            .select("*")
+            .order(column, { ascending:false })
+            .limit(10);
+
+    let html = "";
+
+    if(data){
+
+        data.forEach((p, i) => {
+
+            const score = p[column] || 0;
+
+            html += `
+            <div class="top-player">
+
+                <div class="player-identity">
+
+                    <span class="player-rank">
+                        #${i+1}
+                    </span>
+
+                    ${
+                        p.avatar
+                        ?
+                        `
+                        <img src="${p.avatar}"
+                             style="
+                                width:45px;
+                                height:45px;
+                                border-radius:50%;
+                                object-fit:cover;
+                             ">
+                        `
+                        :
+                        `
+                        <div style="
+                            width:45px;
+                            height:45px;
+                            border-radius:50%;
+                            background:#2a5298;
+                            color:white;
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            font-weight:bold;
+                        ">
+                            ${p.username
+                                .substring(0,2)
+                                .toUpperCase()}
                         </div>
-                        <div class="player-coins">🪙 ${p.coins}</div>
-                    </div>`;
-            });
-            list.innerHTML = html;
-        }
+                        `
+                    }
+
+                    <span class="player-name">
+                        ${p.username}
+                    </span>
+
+                </div>
+
+                <div class="player-coins">
+                    🪙 ${score}
+                </div>
+
+            </div>
+            `;
+        });
+    }
+
+    list.innerHTML = html;
+}
+// صورة البروفايل من جوجل
 
         function showPage(id) {
             document.querySelectorAll(".page").forEach(p => p.classList.remove("active-page"));
@@ -1396,5 +2141,6 @@ async function googleLogin() {
             if(mobileMenu) mobileMenu.classList.remove("active");
         }
     </script>
+    
 </body>
 </html>
